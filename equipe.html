@@ -40,7 +40,7 @@
             <h1>Área da equipe</h1>
             <p id="identidade-equipe" class="identidade-equipe"></p>
           </div>
-          <button id="sair-equipe" class="botao botao--contorno" type="button">Sair</button>
+          <button id="sair-equipe" class="botao botao--contorno botao-sair-topo" type="button">Sair</button>
         </header>
 
         <p class="aviso-demonstracao" role="note">
@@ -55,7 +55,7 @@
           <button class="aba-painel" type="button" data-aba="permissoes" hidden>Permissões</button>
         </nav>
 
-        <section class="conteudo-painel" data-conteudo-aba="agenda" aria-labelledby="titulo-agenda-equipe">
+        <section class="conteudo-painel conteudo-painel--visivel" data-conteudo-aba="agenda" aria-labelledby="titulo-agenda-equipe">
           <div class="titulo-secao-painel">
             <div>
               <p class="sobretitulo">VISÃO DA AGENDA</p>
@@ -76,86 +76,219 @@
           </div>
           <p id="visibilidade-agenda" class="nota-painel"></p>
 
+          <!-- Horários Livres -->
           <section class="cartao-painel cartao-horarios-dia" aria-labelledby="titulo-faixas-agenda">
-            <h3 id="titulo-faixas-agenda">Horários do dia</h3>
-            <div id="grade-agenda-equipe" class="grade-agenda-equipe"></div>
-          </section>
-
-          <section id="card-agendamentos" class="cartao-painel" aria-labelledby="titulo-agendamentos">
-            <h3 id="titulo-agendamentos">Agendamentos</h3>
-            <div id="lista-agendamentos-agenda" class="lista-eventos-agenda"></div>
-          </section>
-
-          <section id="card-pausas" class="cartao-painel" aria-labelledby="titulo-pausas">
-            <h3 id="titulo-pausas">Pausa ou folga</h3>
-            <div id="lista-pausas-agenda" class="lista-eventos-agenda"></div>
-          </section>
-
-          <form id="form-horarios-trabalho" class="cartao-painel formulario-equipe" hidden>
-            <h3>Horários de atendimento</h3>
-            <p class="nota-painel">Esses horários definem as vagas que aparecem para as clientes.</p>
-            <div class="campo-equipe">
-              <label for="dia-semana-expediente">Dia da semana</label>
-              <select id="dia-semana-expediente">
-                <option value="1">Segunda-feira</option>
-                <option value="2">Terça-feira</option>
-                <option value="3">Quarta-feira</option>
-                <option value="4">Quinta-feira</option>
-                <option value="5">Sexta-feira</option>
-                <option value="6">Sábado</option>
-                <option value="0">Domingo</option>
-              </select>
+            <div class="cabecalho-cartao">
+              <h3 id="titulo-faixas-agenda">Horários Livres</h3>
+              <div class="acoes-cartao">
+                <button
+                  class="botao-acao-card botao-compactar"
+                  type="button"
+                  data-alvo-compactar="grade-agenda-equipe"
+                  aria-expanded="false"
+                >
+                  Ver todos
+                </button>
+                <button
+                  class="botao-acao-card botao-recolher"
+                  type="button"
+                  data-alvo="corpo-horarios-dia"
+                  aria-expanded="true"
+                >
+                  Diminuir
+                </button>
+              </div>
             </div>
-            <div id="editor-horarios-trabalho" class="editor-horarios-trabalho"></div>
-            <button class="botao botao--contorno" type="submit">Salvar horários</button>
+            <div id="corpo-horarios-dia" class="corpo-cartao">
+              <div class="corpo-cartao__interno">
+                <div id="grade-agenda-equipe" class="grade-agenda-equipe grade-agenda-equipe--compacta"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Agendamentos -->
+          <section id="card-agendamentos" class="cartao-painel" aria-labelledby="titulo-agendamentos">
+            <div class="cabecalho-cartao">
+              <h3 id="titulo-agendamentos">Agendamentos</h3>
+              <div class="acoes-cartao">
+                <button
+                  class="botao-acao-card botao-compactar"
+                  type="button"
+                  data-alvo-compactar="lista-agendamentos-agenda"
+                  aria-expanded="false"
+                >
+                  Ver todos
+                </button>
+                <button
+                  class="botao-acao-card botao-recolher"
+                  type="button"
+                  data-alvo="corpo-agendamentos"
+                  aria-expanded="true"
+                >
+                  Diminuir
+                </button>
+              </div>
+            </div>
+            <div id="corpo-agendamentos" class="corpo-cartao">
+              <div class="corpo-cartao__interno">
+                <div id="lista-agendamentos-agenda" class="lista-eventos-agenda lista-eventos-agenda--compacta"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Pausa ou folga (lista) -->
+          <section id="card-pausas" class="cartao-painel" aria-labelledby="titulo-pausas">
+            <div class="cabecalho-cartao">
+              <h3 id="titulo-pausas">Pausa ou folga</h3>
+              <div class="acoes-cartao">
+                <button
+                  class="botao-acao-card botao-compactar"
+                  type="button"
+                  data-alvo-compactar="lista-pausas-agenda"
+                  aria-expanded="false"
+                >
+                  Ver todos
+                </button>
+                <button
+                  class="botao-acao-card botao-recolher"
+                  type="button"
+                  data-alvo="corpo-pausas"
+                  aria-expanded="true"
+                >
+                  Diminuir
+                </button>
+              </div>
+            </div>
+            <div id="corpo-pausas" class="corpo-cartao">
+              <div class="corpo-cartao__interno">
+                <div id="lista-pausas-agenda" class="lista-eventos-agenda lista-eventos-agenda--compacta"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Horários de atendimento -->
+          <form id="form-horarios-trabalho" class="cartao-painel formulario-equipe" hidden>
+            <div class="cabecalho-cartao">
+              <h3>Horários de atendimento</h3>
+              <div class="acoes-cartao">
+                <button
+                  class="botao-acao-card botao-recolher"
+                  type="button"
+                  data-alvo="corpo-horarios-trabalho"
+                  aria-expanded="true"
+                >
+                  Diminuir
+                </button>
+              </div>
+            </div>
+            <div id="corpo-horarios-trabalho" class="corpo-cartao">
+              <div class="corpo-cartao__interno">
+                <p class="nota-painel">Esses horários definem as vagas que aparecem para as clientes.</p>
+                <div class="campo-equipe">
+                  <label for="dia-semana-expediente">Dia da semana</label>
+                  <select id="dia-semana-expediente">
+                    <option value="1">Segunda-feira</option>
+                    <option value="2">Terça-feira</option>
+                    <option value="3">Quarta-feira</option>
+                    <option value="4">Quinta-feira</option>
+                    <option value="5">Sexta-feira</option>
+                    <option value="6">Sábado</option>
+                    <option value="0">Domingo</option>
+                  </select>
+                </div>
+                <div id="editor-horarios-trabalho" class="editor-horarios-trabalho"></div>
+                <button class="botao botao--vinho" type="submit">Salvar horários</button>
+              </div>
+            </div>
           </form>
 
+          <!-- Dois cards independentes: Adicionar agendamento e Adicionar Pausa -->
           <div class="formularios-agenda">
             <form id="form-agendamento-manual" class="cartao-painel formulario-equipe" hidden>
-              <h3 id="titulo-form-agendamento">Lançar agendamento</h3>
-              <p class="nota-painel">O lançamento será feito para a profissional e a data selecionadas acima.</p>
-              <div class="campo-equipe">
-                <label for="servico-manual">Serviço</label>
-                <select id="servico-manual" required></select>
+              <div class="cabecalho-cartao">
+                <h3 id="titulo-form-agendamento">Adicionar agendamento</h3>
+                <div class="acoes-cartao">
+                  <button
+                    class="botao-acao-card botao-recolher"
+                    type="button"
+                    data-alvo="corpo-agendamento-manual"
+                    aria-expanded="true"
+                  >
+                    Diminuir
+                  </button>
+                </div>
               </div>
-              <div class="campo-equipe">
-                <label for="inicio-manual">Horário de início</label>
-                <input id="inicio-manual" type="time" required>
-              </div>
-              <div class="campo-equipe">
-                <label for="fim-previsto">Horário de término</label>
-                <input id="fim-previsto" type="time" required>
-              </div>
-              <div class="campo-equipe">
-                <label for="nome-cliente-manual">Nome demonstrativo da cliente</label>
-                <input id="nome-cliente-manual" type="text" maxlength="80" autocomplete="off" required>
-              </div>
-              <div class="campo-equipe">
-                <label for="telefone-cliente-manual">Telefone demonstrativo</label>
-                <input id="telefone-cliente-manual" type="tel" inputmode="numeric" autocomplete="off" placeholder="(11) 99999-9999" required>
-              </div>
-              <div class="acoes-formulario">
-                <button id="salvar-agendamento-manual" class="botao botao--vinho" type="submit">Lançar agendamento</button>
-                <button id="cancelar-edicao-agendamento" class="botao botao--contorno" type="button" hidden>Cancelar edição</button>
+              <div id="corpo-agendamento-manual" class="corpo-cartao">
+                <div class="corpo-cartao__interno">
+                  <p class="nota-painel">Escolha o dia do agendamento para a profissional selecionada.</p>
+                  <div class="campo-equipe">
+                    <label for="data-agendamento-manual">Dia do agendamento</label>
+                    <input id="data-agendamento-manual" type="date" required>
+                  </div>
+                  <div class="campo-equipe">
+                    <label for="servico-manual">Serviço</label>
+                    <select id="servico-manual" required></select>
+                  </div>
+                  <div class="campo-equipe">
+                    <label for="inicio-manual">Horário de início</label>
+                    <input id="inicio-manual" type="time" required>
+                  </div>
+                  <div class="campo-equipe">
+                    <label for="fim-previsto">Horário de término</label>
+                    <input id="fim-previsto" type="time" required>
+                  </div>
+                  <div class="campo-equipe">
+                    <label for="nome-cliente-manual">Nome demonstrativo da cliente</label>
+                    <input id="nome-cliente-manual" type="text" maxlength="80" autocomplete="off" required>
+                  </div>
+                  <div class="campo-equipe">
+                    <label for="telefone-cliente-manual">Telefone demonstrativo</label>
+                    <input id="telefone-cliente-manual" type="tel" inputmode="numeric" autocomplete="off" placeholder="(11) 99999-9999" required>
+                  </div>
+                  <div class="acoes-formulario">
+                    <button id="salvar-agendamento-manual" class="botao botao--vinho" type="submit">Adicionar agendamento</button>
+                    <button id="cancelar-edicao-agendamento" class="botao botao--vinho" type="button" hidden>Cancelar edição</button>
+                  </div>
+                </div>
               </div>
             </form>
 
             <form id="form-bloqueio-manual" class="cartao-painel formulario-equipe" hidden>
-              <h3>Pausa ou folga</h3>
-              <p class="nota-painel">Feche um horário para almoço, compromisso ou descanso.</p>
-              <div class="campo-equipe">
-                <label for="inicio-bloqueio">Início</label>
-                <input id="inicio-bloqueio" type="time" required>
+              <div class="cabecalho-cartao">
+                <h3>Adicionar Pausa</h3>
+                <div class="acoes-cartao">
+                  <button
+                    class="botao-acao-card botao-recolher"
+                    type="button"
+                    data-alvo="corpo-bloqueio-manual"
+                    aria-expanded="true"
+                  >
+                    Diminuir
+                  </button>
+                </div>
               </div>
-              <div class="campo-equipe">
-                <label for="fim-bloqueio">Fim</label>
-                <input id="fim-bloqueio" type="time" required>
+              <div id="corpo-bloqueio-manual" class="corpo-cartao">
+                <div class="corpo-cartao__interno">
+                  <p class="nota-painel">Escolha o dia e feche um horário para almoço, compromisso ou descanso.</p>
+                  <div class="campo-equipe">
+                    <label for="data-bloqueio">Dia da pausa ou folga</label>
+                    <input id="data-bloqueio" type="date" required>
+                  </div>
+                  <div class="campo-equipe">
+                    <label for="inicio-bloqueio">Início</label>
+                    <input id="inicio-bloqueio" type="time" required>
+                  </div>
+                  <div class="campo-equipe">
+                    <label for="fim-bloqueio">Fim</label>
+                    <input id="fim-bloqueio" type="time" required>
+                  </div>
+                  <div class="campo-equipe">
+                    <label for="motivo-bloqueio">Observação da pausa ou folga (opcional)</label>
+                    <input id="motivo-bloqueio" type="text" maxlength="100">
+                  </div>
+                  <button class="botao botao--vinho" type="submit">Salvar pausa ou folga</button>
+                </div>
               </div>
-              <div class="campo-equipe">
-                <label for="motivo-bloqueio">Observação da pausa ou folga (opcional)</label>
-                <input id="motivo-bloqueio" type="text" maxlength="100">
-              </div>
-              <button class="botao botao--vinho" type="submit">Salvar pausa ou folga</button>
             </form>
           </div>
         </section>
@@ -175,7 +308,7 @@
           <form id="form-servicos" class="cartao-painel formulario-equipe">
             <div id="lista-servicos-edicao" class="lista-servicos-edicao"></div>
             <div class="acoes-formulario">
-              <button id="adicionar-servico" class="botao botao--contorno" type="button">Adicionar serviço</button>
+              <button id="adicionar-servico" class="botao botao--vinho" type="button">Adicionar serviço</button>
               <button class="botao botao--vinho" type="submit">Salvar serviços</button>
             </div>
           </form>
@@ -240,11 +373,24 @@
           <section class="cartao-painel restaurar-demonstracao">
             <h3>Dados demonstrativos</h3>
             <p class="nota-painel">Restaura textos, serviços, horários, pausas, folgas e agendamentos iniciais deste navegador.</p>
-            <button id="restaurar-demonstracao" class="botao botao--contorno" type="button">Restaurar dados demonstrativos</button>
+            <button id="restaurar-demonstracao" class="botao botao--vinho" type="button">Restaurar dados demonstrativos</button>
           </section>
         </section>
       </section>
     </main>
+
+    <!-- Popup de confirmação com transição suave -->
+    <dialog id="popup-confirmacao" class="popup-confirmacao" aria-labelledby="popup-titulo" aria-describedby="popup-mensagem">
+      <div class="popup-confirmacao__caixa">
+        <p class="sobretitulo popup-confirmacao__selo">CONFIRMAÇÃO</p>
+        <h3 id="popup-titulo" class="popup-confirmacao__titulo">Tem certeza?</h3>
+        <p id="popup-mensagem" class="popup-confirmacao__mensagem"></p>
+        <div class="popup-confirmacao__acoes">
+          <button id="popup-confirmar" class="botao botao--vinho" type="button">Confirmar</button>
+          <button id="popup-cancelar" class="botao botao--contorno" type="button">Cancelar</button>
+        </div>
+      </div>
+    </dialog>
 
     <footer class="rodape rodape-equipe">
       <a href="./index.html">← Voltar ao site público</a>

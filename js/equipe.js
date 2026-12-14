@@ -22,6 +22,8 @@ const mensagemLogin = document.querySelector("#mensagem-login");
 const mensagemPainel = document.querySelector("#mensagem-painel");
 const seletorAgenda = document.querySelector("#profissional-agenda");
 const dataAgenda = document.querySelector("#data-agenda");
+const dataAgendamentoManual = document.querySelector("#data-agendamento-manual");
+const dataBloqueio = document.querySelector("#data-bloqueio");
 const gradeAgenda = document.querySelector("#grade-agenda-equipe");
 const listaAgendamentos = document.querySelector("#lista-agendamentos-agenda");
 const listaPausas = document.querySelector("#lista-pausas-agenda");
@@ -38,12 +40,56 @@ const seletorProfissionalServicos = document.querySelector("#profissional-servic
 const listaServicosEdicao = document.querySelector("#lista-servicos-edicao");
 const formularioEspaco = document.querySelector("#form-dados-espaco");
 const formularioPermissoes = document.querySelector("#form-permissoes");
+const popupConfirmacao = document.querySelector("#popup-confirmacao");
+const popupTitulo = document.querySelector("#popup-titulo");
+const popupMensagem = document.querySelector("#popup-mensagem");
+const popupConfirmar = document.querySelector("#popup-confirmar");
+const popupCancelar = document.querySelector("#popup-cancelar");
 let usuarioAtual = null;
 let dadosPainel = null;
 let agendamentoEmEdicaoId = "";
 let abaAtual = "agenda";
 let profissionalEditorHorarioId = "";
+let acaoPendentePopup = null;
 const rascunhosHorario = new Map();
+
+function abrirPopupConfirmacao({ titulo, mensagem, textoConfirmar = "Confirmar", aoConfirmar }) {
+  acaoPendentePopup = aoConfirmar;
+  popupTitulo.textContent = titulo;
+  popupMensagem.textContent = mensagem;
+  popupConfirmar.textContent = textoConfirmar;
+  popupConfirmacao.classList.remove("popup-confirmacao--aberto");
+  if (typeof popupConfirmacao.showModal === "function") {
+    popupConfirmacao.showModal();
+  } else {
+    popupConfirmacao.setAttribute("open", "");
+  }
+  requestAnimationFrame(() => {
+    popupConfirmacao.classList.add("popup-confirmacao--aberto");
+  });
+}
+
+function fecharPopupConfirmacao(callbackPosFechar = null) {
+  acaoPendentePopup = null;
+  popupConfirmacao.classList.remove("popup-confirmacao--aberto");
+  window.setTimeout(() => {
+    if (typeof popupConfirmacao.close === "function") {
+      if (popupConfirmacao.open) popupConfirmacao.close();
+    } else {
+      popupConfirmacao.removeAttribute("open");
+    }
+    if (typeof callbackPosFechar === "function") callbackPosFechar();
+  }, 200);
+}
+
+popupCancelar.addEventListener("click", () => fecharPopupConfirmacao());
+popupConfirmar.addEventListener("click", () => {
+  const callback = acaoPendentePopup;
+  fecharPopupConfirmacao(callback);
+});
+popupConfirmacao.addEventListener("click", (evento) => {
+  if (evento.target === popupConfirmacao) fecharPopupConfirmacao();
+});
 
 function criarElemento(tag, classe = "", texto = "") {
   const node = document.createElement(tag);
@@ -112,13 +158,6 @@ function adicionarMinutos(horario, duracao) {
 
 function gerarId(prefixo) {
   return `${prefixo}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
-}
-
-function formatarData(data) {
-  const [ano, mes, dia] = data.split("-").map(Number);
-  return new Intl.DateTimeFormat("pt-BR", { dateStyle: "long" }).format(
-    new Date(ano, mes - 1, dia, 12)
-  );
 }
 
 function formatarPreco(preco) {
@@ -200,7 +239,13 @@ function trocarAba(nome) {
     item.setAttribute("aria-current", ativa ? "page" : "false");
   });
   document.querySelectorAll("[data-conteudo-aba]").forEach((item) => {
-    item.hidden = item.dataset.conteudoAba !== nome;
+    const ativo = item.dataset.conteudoAba === nome;
+    item.hidden = !ativo;
+    item.classList.remove("conteudo-painel--visivel");
+    if (ativo) {
+      void item.offsetWidth;
+      item.classList.add("conteudo-painel--visivel");
+    }
   });
   mostrarMensagem(mensagemPainel, "");
 }
@@ -243,12 +288,18 @@ function preencherPainel() {
   );
   seletorProfissionalServicos.disabled = !proprietariaAtual();
   if (!dataAgenda.value) dataAgenda.value = window.agenda.dataHojeLocal();
+  sincronizarDatasFormularios(dataAgenda.value);
   document.querySelector("#permitir-edicao-servicos").checked =
     Boolean(dadosPainel.configuracao.permitirEdicaoServicosPelasFuncionarias);
   preencherDadosEspaco();
   configurarVisibilidadeAbas();
   renderizarAgenda();
   renderizarServicos();
+}
+
+function sincronizarDatasFormularios(data) {
+  dataAgendamentoManual.value = data;
+  dataBloqueio.value = data;
 }
 
 function abrirSessaoSalva() {
@@ -267,55 +318,23 @@ function abrirSessaoSalva() {
   }
 }
 
-function renderizarGradeAgenda(profissional, data) {
+/* Horários Livres: 07:00 às 22:00 de 1 em 1 hora, todos com exatamente a mesma cor */
+function renderizarGradeAgenda() {
   gradeAgenda.replaceChildren();
-  const dia = new Date(`${data}T12:00:00`).getDay();
-  const intervalos = profissional.horarios?.[String(dia)] || [];
-  const passo = Number(dadosPainel.configuracao.intervaloMinutos);
-  let quantidade = 0;
+  const horaInicialDia = 7 * 60;  // 07:00
+  const horaFinalDia = 22 * 60;   // 22:00
+  const passoHora = 60;           // 1 em 1 hora
 
-  for (const intervalo of intervalos) {
-    const inicio = minutos(intervalo.inicio);
-    const fim = minutos(intervalo.fim);
-    if (inicio === null || fim === null || fim <= inicio || !Number.isInteger(passo) || passo <= 0) {
-      continue;
-    }
+  for (let atual = horaInicialDia; atual < horaFinalDia; atual += passoHora) {
+    const proximo = atual + passoHora;
+    const horaInicio = horarioDeMinutos(atual);
+    const horaFim = horarioDeMinutos(proximo);
 
-    for (let atual = inicio; atual + passo <= fim; atual += passo) {
-      const horaInicio = horarioDeMinutos(atual);
-      const horaFim = horarioDeMinutos(atual + passo);
-      if (window.agenda.horarioEstaNoPassado(data, horaInicio)) continue;
-
-      const ocupado = window.agenda.verificarConflito({
-        profissionalId: profissional.id,
-        data,
-        inicio: horaInicio,
-        fim: horaFim,
-        agendamentos: dadosPainel.agendamentos,
-        bloqueios: dadosPainel.bloqueios
-      });
-      const celula = criarElemento(
-        "div",
-        `celula-horario-equipe${ocupado ? " celula-horario-equipe--ocupado" : ""}`
-      );
-      const hora = criarElemento("time", "", horaInicio);
-      const estadoHorario = criarElemento("span", "", ocupado ? "Ocupado" : "Livre");
-      celula.append(hora, estadoHorario);
-      gradeAgenda.append(celula);
-      quantidade += 1;
-    }
-  }
-
-  if (!quantidade) {
-    gradeAgenda.append(
-      criarElemento(
-        "p",
-        "vazio-equipe",
-        intervalos.length
-          ? "Não há horários futuros neste dia."
-          : "Você não atende neste dia."
-      )
+    const faixa = criarElemento("div", "faixa-hora-card");
+    faixa.append(
+      criarElemento("span", "faixa-hora-card__intervalo", `${horaInicio} – ${horaFim}`)
     );
+    gradeAgenda.append(faixa);
   }
 }
 
@@ -361,7 +380,7 @@ function renderizarEventosPrivados(profissional, data, podeVerDados) {
     const item = criarElemento("article", "evento-agenda");
     const cabecalho = criarElemento("div", "evento-agenda__cabecalho");
     cabecalho.append(
-      criarElemento("strong", "", `${agendamento.inicio}–${agendamento.fim} · ${nomeServico}`),
+      criarElemento("strong", "", `${agendamento.inicio} – ${agendamento.fim} · ${nomeServico}`),
       criarElemento("span", "", formatarPreco(agendamento.preco ?? servico?.preco ?? 0))
     );
     item.append(
@@ -373,10 +392,10 @@ function renderizarEventosPrivados(profissional, data, podeVerDados) {
       )
     );
     const acoes = criarElemento("div", "evento-agenda__acoes");
-    const remarcar = criarElemento("button", "botao botao--contorno", "Remarcar");
+    const remarcar = criarElemento("button", "botao botao--vinho", "Remarcar");
     remarcar.type = "button";
     remarcar.addEventListener("click", () => prepararRemarcacao(agendamento.id));
-    const cancelar = criarElemento("button", "botao botao--perigo", "Cancelar");
+    const cancelar = criarElemento("button", "botao botao--vinho", "Cancelar");
     cancelar.type = "button";
     cancelar.addEventListener("click", () => cancelarAgendamento(agendamento.id));
     acoes.append(remarcar, cancelar);
@@ -390,14 +409,14 @@ function renderizarEventosPrivados(profissional, data, podeVerDados) {
       criarElemento(
         "div",
         "evento-agenda__cabecalho",
-        `Pausa ou folga · ${pausa.inicio}–${pausa.fim}`
+        criarElemento("strong", "", `Intervalo: ${pausa.inicio} – ${pausa.fim}`)
       )
     );
     if (pausa.motivo) {
       item.append(criarElemento("p", "", pausa.motivo));
     }
     if (podeEditarAgenda(profissional.id)) {
-      const remover = criarElemento("button", "botao botao--contorno", "Remover");
+      const remover = criarElemento("button", "botao botao--vinho", "Remover");
       remover.type = "button";
       remover.addEventListener("click", () => liberarBloqueio(pausa.id));
       item.append(remover);
@@ -427,6 +446,7 @@ function atualizarFimPrevisto() {
 
 function atualizarFormulariosAgenda(profissional) {
   const podeEditar = podeEditarAgenda(profissional.id);
+  sincronizarDatasFormularios(dataAgenda.value);
   formularioAgendamento.hidden = !podeEditar;
   formularioBloqueio.hidden = !podeEditar;
   formularioHorarios.hidden = !podeEditar;
@@ -457,7 +477,7 @@ function renderizarAgenda() {
     }
 
     atualizarFormulariosAgenda(profissional);
-    renderizarGradeAgenda(profissional, data);
+    renderizarGradeAgenda();
     renderizarEventosPrivados(
       profissional,
       data,
@@ -729,9 +749,10 @@ function validarHorarioAgendamento({
 function resetarFormularioAgendamento() {
   agendamentoEmEdicaoId = "";
   formularioAgendamento.reset();
+  sincronizarDatasFormularios(dataAgenda.value);
   campoTelefoneManual.setCustomValidity("");
-  document.querySelector("#titulo-form-agendamento").textContent = "Lançar agendamento";
-  document.querySelector("#salvar-agendamento-manual").textContent = "Lançar agendamento";
+  document.querySelector("#titulo-form-agendamento").textContent = "Adicionar agendamento";
+  document.querySelector("#salvar-agendamento-manual").textContent = "Adicionar agendamento";
   document.querySelector("#cancelar-edicao-agendamento").hidden = true;
   const profissional = dadosPainel.profissionais.find(
     (item) => item.id === seletorAgenda.value
@@ -768,6 +789,12 @@ function prepararRemarcacao(id) {
     document.querySelector("#titulo-form-agendamento").textContent = "Reagendar atendimento";
     document.querySelector("#salvar-agendamento-manual").textContent = "Salvar remarcação";
     document.querySelector("#cancelar-edicao-agendamento").hidden = false;
+    formularioAgendamento.classList.remove("cartao-painel--recolhido");
+    const botaoRecolher = formularioAgendamento.querySelector(".botao-recolher");
+    if (botaoRecolher) {
+      botaoRecolher.textContent = "Diminuir";
+      botaoRecolher.setAttribute("aria-expanded", "true");
+    }
     formularioAgendamento.scrollIntoView({ behavior: "smooth", block: "center" });
   } catch (erro) {
     console.error("Não foi possível preparar a remarcação.", erro);
@@ -776,7 +803,6 @@ function prepararRemarcacao(id) {
 }
 
 function cancelarAgendamento(id) {
-  if (!window.confirm("Cancelar este agendamento? O horário ficará livre.")) return;
   try {
     const dados = carregarDados();
     const agendamento = dados.agendamentos.find((item) => item.id === id);
@@ -863,7 +889,7 @@ function salvarAgendamentoManual(evento) {
     const fim = validarHorarioAgendamento({
       profissional,
       servico,
-      data: dataAgenda.value,
+      data: dataAgendamentoManual.value,
       inicio: document.querySelector("#inicio-manual").value,
       fim: campoFimPrevisto.value,
       dados,
@@ -876,7 +902,7 @@ function salvarAgendamentoManual(evento) {
       preco: servico.preco,
       duracaoMinutos:
         minutos(fim) - minutos(document.querySelector("#inicio-manual").value),
-      data: dataAgenda.value,
+      data: dataAgendamentoManual.value,
       inicio: document.querySelector("#inicio-manual").value,
       fim,
       clienteNome: nome,
@@ -898,7 +924,7 @@ function salvarAgendamentoManual(evento) {
     agendamentoEmEdicaoId = "";
     salvarDadosPainel(
       dados,
-      agendamentoExistente ? "Remarcação salva." : "Agendamento lançado."
+      agendamentoExistente ? "Remarcação salva." : "Agendamento adicionado."
     );
     resetarFormularioAgendamento();
   } catch (erro) {
@@ -939,7 +965,7 @@ function salvarBloqueioManual(evento) {
 
     const inicio = document.querySelector("#inicio-bloqueio").value;
     const fim = document.querySelector("#fim-bloqueio").value;
-    const data = dataAgenda.value;
+    const data = dataBloqueio.value;
     if (
       data < window.agenda.dataHojeLocal() ||
       window.agenda.horarioEstaNoPassado(data, inicio)
@@ -969,6 +995,7 @@ function salvarBloqueioManual(evento) {
       motivo: document.querySelector("#motivo-bloqueio").value.trim()
     });
     document.querySelector("#form-bloqueio-manual").reset();
+    sincronizarDatasFormularios(dataAgenda.value);
     salvarDadosPainel(dados, "Pausa ou folga salva.");
   } catch (erro) {
     console.error("Não foi possível salvar a pausa ou folga.", erro);
@@ -1026,9 +1053,22 @@ function criarEditorServico(servico = null) {
     label.append(input);
     linha.append(label);
   }
+
   const remover = criarElemento("button", "remover-servico", "Remover");
   remover.type = "button";
-  remover.addEventListener("click", () => linha.remove());
+  remover.addEventListener("click", () => {
+    const nomeServico = linha.querySelector('[data-campo="nome"]')?.value.trim() || "este serviço";
+    abrirPopupConfirmacao({
+      titulo: "Remover serviço",
+      mensagem: `Você tem certeza que deseja remover "${nomeServico}"?`,
+      textoConfirmar: "Sim, remover",
+      aoConfirmar: () => {
+        linha.classList.add("servico-editor--removendo");
+        window.setTimeout(() => linha.remove(), 220);
+      }
+    });
+  });
+
   linha.append(remover);
   return linha;
 }
@@ -1184,23 +1224,53 @@ function salvarPermissoes(evento) {
   }
 }
 
-function restaurarDemonstracao() {
+function solicitarRestaurarDemonstracao() {
   if (!proprietariaAtual()) {
     mostrarMensagem(mensagemPainel, "Somente a proprietária pode restaurar os dados.");
     return;
   }
-  if (!window.confirm("Restaurar os dados demonstrativos? Agendamentos, pausas, folgas e alterações serão apagados.")) {
-    return;
-  }
-  try {
-    window.armazenamento.restaurarDadosIniciais();
-    rascunhosHorario.clear();
-    preencherPainel();
-    mostrarResultadoPainel("Dados demonstrativos restaurados.", "sucesso");
-  } catch (erro) {
-    console.error("Não foi possível restaurar os dados demonstrativos.", erro);
-    mostrarMensagem(mensagemPainel, "Não foi possível restaurar os dados demonstrativos.");
-  }
+  abrirPopupConfirmacao({
+    titulo: "Restaurar dados demonstrativos",
+    mensagem: "Você tem certeza que deseja restaurar os dados demonstrativos? Agendamentos, pausas, folgas e alterações locais serão apagados.",
+    textoConfirmar: "Sim, restaurar",
+    aoConfirmar: () => {
+      try {
+        window.armazenamento.restaurarDadosIniciais();
+        rascunhosHorario.clear();
+        preencherPainel();
+        mostrarResultadoPainel("Dados demonstrativos restaurados.", "sucesso");
+      } catch (erro) {
+        console.error("Não foi possível restaurar os dados demonstrativos.", erro);
+        mostrarMensagem(mensagemPainel, "Não foi possível restaurar os dados demonstrativos.");
+      }
+    }
+  });
+}
+
+function configurarControlesCards() {
+  document.querySelectorAll(".botao-recolher").forEach((botao) => {
+    botao.addEventListener("click", () => {
+      const card = botao.closest(".cartao-painel");
+      if (!card) return;
+      const recolhido = card.classList.toggle("cartao-painel--recolhido");
+      botao.textContent = recolhido ? "Aumentar" : "Diminuir";
+      botao.setAttribute("aria-expanded", String(!recolhido));
+    });
+  });
+
+  document.querySelectorAll(".botao-compactar").forEach((botao) => {
+    botao.addEventListener("click", () => {
+      const alvo = document.getElementById(botao.dataset.alvoCompactar);
+      if (!alvo) return;
+      const classeCompacta = alvo.classList.contains("grade-agenda-equipe")
+        ? "grade-agenda-equipe--compacta"
+        : "lista-eventos-agenda--compacta";
+      const estaCompacto = alvo.classList.contains(classeCompacta);
+      alvo.classList.toggle(classeCompacta, !estaCompacto);
+      botao.textContent = estaCompacto ? "Compactar" : "Ver todos";
+      botao.setAttribute("aria-expanded", String(estaCompacto));
+    });
+  });
 }
 
 formularioLogin.addEventListener("submit", iniciarLogin);
@@ -1212,7 +1282,7 @@ document.querySelector("#cancelar-edicao-agendamento").addEventListener("click",
 document.querySelector("#adicionar-servico").addEventListener("click", () => {
   listaServicosEdicao.append(criarEditorServico());
 });
-document.querySelector("#restaurar-demonstracao").addEventListener("click", restaurarDemonstracao);
+document.querySelector("#restaurar-demonstracao").addEventListener("click", solicitarRestaurarDemonstracao);
 formularioAgendamento.addEventListener("submit", salvarAgendamentoManual);
 formularioBloqueio.addEventListener("submit", salvarBloqueioManual);
 formularioHorarios.addEventListener("submit", salvarHorariosTrabalho);
@@ -1233,6 +1303,14 @@ seletorDiaExpediente.addEventListener("change", () => {
 });
 document.querySelector("#inicio-manual").addEventListener("input", atualizarFimPrevisto);
 seletorServico.addEventListener("change", atualizarFimPrevisto);
+dataAgendamentoManual.addEventListener("change", () => {
+  dataAgenda.value = dataAgendamentoManual.value;
+  renderizarAgenda();
+});
+dataBloqueio.addEventListener("change", () => {
+  dataAgenda.value = dataBloqueio.value;
+  renderizarAgenda();
+});
 campoTelefoneManual.addEventListener("input", () => {
   campoTelefoneManual.value = window.telefoneCliente.formatar(
     campoTelefoneManual.value
@@ -1257,4 +1335,5 @@ window.addEventListener("storage", (evento) => {
   }
 });
 
+configurarControlesCards();
 abrirSessaoSalva();
