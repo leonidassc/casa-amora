@@ -1,0 +1,525 @@
+.pagina-equipe {
+  min-height: 100vh;
+  background: #f7f3ed;
+}
+
+.topo-equipe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 70px;
+  padding: 12px clamp(18px, 5vw, 64px);
+  border-bottom: 1px solid var(--linha);
+  background: rgb(247 243 237 / 96%);
+}
+
+.topo-equipe__rotulo {
+  color: var(--vinho);
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.conteudo-equipe {
+  width: min(1120px, calc(100% - 32px));
+  margin: 35px auto 70px;
+}
+
+.cartao-login,
+.cartao-painel,
+.painel-equipe {
+  border: 1px solid var(--linha);
+  background: var(--branco);
+}
+
+.cartao-login {
+  width: min(100%, 430px);
+  margin: 54px auto;
+  padding: clamp(24px, 6vw, 42px);
+  box-shadow: 0 16px 44px rgb(53 41 34 / 6%);
+}
+
+.cartao-login h1,
+.cabecalho-painel h1 {
+  margin: 0 0 10px;
+  color: var(--vinho-escuro);
+  font-family: var(--serif);
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.texto-login {
+  margin: 0 0 22px;
+  color: var(--suave);
+  font-size: 0.82rem;
+}
+
+.form-equipe,
+.formulario-equipe {
+  display: grid;
+  gap: 13px;
+}
+
+.form-equipe label,
+.campo-equipe label {
+  color: var(--vinho-escuro);
+  font-size: 0.73rem;
+  font-weight: 650;
+}
+
+.form-equipe input,
+.campo-equipe input,
+.campo-equipe select,
+.campo-equipe textarea,
+.editor-horarios-trabalho input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #d6c9bb;
+  border-radius: 0;
+  color: var(--texto);
+  background: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.form-equipe input:focus,
+.campo-equipe input:focus,
+.campo-equipe select:focus,
+.campo-equipe textarea:focus,
+.editor-horarios-trabalho input:focus {
+  border-color: var(--vinho);
+  outline: 2px solid rgb(121 76 71 / 18%);
+}
+
+.campo-equipe textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.form-equipe .botao {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.link-voltar-site {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--vinho);
+  font-size: 0.72rem;
+  text-decoration: none;
+}
+
+.mensagem-equipe,
+.mensagem-painel {
+  min-height: 0;
+  margin: 12px 0 0;
+  color: #9c3d3d;
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.mensagem-painel--sucesso {
+  color: var(--verde);
+}
+
+.mensagem-equipe:empty,
+.mensagem-painel:empty {
+  display: none;
+}
+
+.painel-equipe {
+  padding: clamp(16px, 3.5vw, 34px);
+  box-shadow: 0 15px 50px rgb(53 41 34 / 5%);
+}
+
+.painel-equipe[hidden],
+.painel-equipe [hidden],
+.conteudo-painel[hidden] {
+  display: none !important;
+}
+
+.cabecalho-painel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.cabecalho-painel .sobretitulo {
+  margin-bottom: 7px;
+}
+
+.cabecalho-painel h1 {
+  margin-bottom: 5px;
+}
+
+.identidade-equipe {
+  margin: 0;
+  color: var(--suave);
+  font-size: 0.75rem;
+}
+
+.aviso-demonstracao {
+  margin: 18px 0 8px;
+  padding: 12px 14px;
+  border-left: 3px solid #b98f82;
+  color: #635951;
+  background: #f6f0e9;
+  font-size: 0.71rem;
+  line-height: 1.55;
+}
+
+.abas-painel {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 18px 0 23px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.aba-painel {
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  color: var(--suave);
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.72rem;
+}
+
+.aba-painel--ativa,
+.aba-painel:hover {
+  border-color: var(--linha);
+  color: var(--vinho-escuro);
+  background: #f7f3ed;
+}
+
+.titulo-secao-painel {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.titulo-secao-painel .sobretitulo {
+  margin-bottom: 6px;
+}
+
+.titulo-secao-painel h2 {
+  margin: 0;
+  color: var(--vinho-escuro);
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  font-weight: 400;
+}
+
+.filtros-agenda {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.campo-equipe {
+  display: grid;
+  gap: 7px;
+}
+
+.nota-painel {
+  margin: 0 0 14px;
+  color: var(--suave);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+.cartao-painel {
+  margin: 15px 0;
+  padding: clamp(15px, 3vw, 23px);
+}
+
+.cartao-painel > h3,
+.cartao-painel h3 {
+  margin: 0 0 13px;
+  color: var(--vinho-escuro);
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+}
+
+.grade-agenda-equipe {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  gap: 7px;
+}
+
+.celula-horario-equipe {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 8px 9px;
+  border: 1px solid var(--linha);
+  font-size: 0.68rem;
+}
+
+.celula-horario-equipe time {
+  color: var(--texto);
+  font-weight: 650;
+}
+
+.celula-horario-equipe span {
+  justify-self: end;
+  color: var(--verde);
+}
+
+.celula-horario-equipe--ocupado {
+  background: #f4ece7;
+}
+
+.celula-horario-equipe--ocupado span {
+  color: var(--vinho);
+}
+
+.vazio-equipe {
+  margin: 0;
+  color: var(--suave);
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.lista-eventos-agenda {
+  display: grid;
+  gap: 10px;
+}
+
+.evento-agenda {
+  display: grid;
+  gap: 9px;
+  padding: 13px;
+  border: 1px solid var(--linha);
+  background: #fffdfa;
+}
+
+.evento-agenda__cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px 12px;
+}
+
+.evento-agenda__cabecalho strong {
+  color: var(--vinho-escuro);
+  font-size: 0.78rem;
+}
+
+.evento-agenda__cabecalho span,
+.evento-agenda p {
+  margin: 0;
+  color: var(--suave);
+  font-size: 0.71rem;
+  line-height: 1.5;
+}
+
+.evento-agenda__acoes,
+.acoes-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.evento-agenda__acoes .botao,
+.acoes-formulario .botao,
+.restaurar-demonstracao .botao {
+  width: auto;
+  min-height: 38px;
+  padding: 9px 13px;
+  font-size: 0.68rem;
+}
+
+.botao--perigo {
+  border-color: #d7b6ac;
+  color: #8d3936;
+  background: #fffaf8;
+}
+
+.formularios-agenda {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+}
+
+.formularios-agenda > .formulario-equipe {
+  display: flex;
+  flex-direction: column;
+}
+
+.formularios-agenda > .formulario-equipe > h3,
+.formularios-agenda > .formulario-equipe > .nota-painel {
+  margin: 0;
+}
+
+.formularios-agenda > .formulario-equipe > .botao {
+  width: 100%;
+  min-height: 38px;
+  padding: 9px 13px;
+  font-size: 0.68rem;
+}
+
+.formularios-agenda > .formulario-equipe > .acoes-formulario {
+  width: 100%;
+}
+
+.formularios-agenda > .formulario-equipe > .acoes-formulario .botao {
+  flex: 1;
+}
+
+.formulario-equipe > .botao {
+  width: 100%;
+}
+
+.editor-horarios-trabalho {
+  display: grid;
+  gap: 10px;
+}
+
+.dia-expediente {
+  display: grid;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid var(--linha);
+}
+
+.dia-expediente__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dia-expediente__topo strong {
+  color: var(--vinho-escuro);
+  font-size: 0.75rem;
+}
+
+.dia-expediente__topo button,
+.intervalo-expediente__remover,
+.remover-servico {
+  padding: 5px 8px;
+  border: 1px solid var(--linha);
+  color: var(--vinho);
+  background: #fffdfa;
+  cursor: pointer;
+  font-size: 0.65rem;
+}
+
+.intervalos-expediente {
+  display: grid;
+  gap: 7px;
+}
+
+.intervalo-expediente {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 7px;
+}
+
+.intervalo-expediente label {
+  display: grid;
+  gap: 4px;
+  color: var(--suave);
+  font-size: 0.62rem;
+}
+
+.intervalo-expediente input {
+  min-height: 38px;
+  padding: 7px;
+  font-size: 0.7rem;
+}
+
+.seletor-servicos {
+  width: min(100%, 420px);
+  margin-bottom: 13px;
+}
+
+.lista-servicos-edicao {
+  display: grid;
+  gap: 12px;
+}
+
+.servico-editor {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid var(--linha);
+}
+
+.opcao-permissao {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--texto);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.opcao-permissao input {
+  width: 17px;
+  height: 17px;
+  margin: 1px 0 0;
+  accent-color: var(--vinho);
+}
+
+.restaurar-demonstracao {
+  margin-top: 20px;
+  border-color: #dcc8bc;
+}
+
+.rodape-equipe {
+  border-top: 1px solid var(--linha);
+}
+
+.rodape-equipe a {
+  color: var(--vinho);
+  text-decoration: none;
+}
+
+.aviso-sem-script {
+  margin: 20px;
+  padding: 16px;
+  color: #8d3936;
+  background: #fff;
+}
+
+@media (min-width: 720px) {
+  .conteudo-equipe {
+    margin-top: 50px;
+  }
+
+  .filtros-agenda,
+  .formularios-agenda {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .formularios-agenda > .formulario-equipe > .botao,
+  .formularios-agenda > .formulario-equipe > .acoes-formulario {
+    margin-top: auto;
+  }
+
+  .servico-editor {
+    grid-template-columns: minmax(0, 1.4fr) minmax(110px, 0.7fr) minmax(110px, 0.7fr) auto;
+    align-items: end;
+  }
+}

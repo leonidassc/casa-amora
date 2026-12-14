@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f3ed">
+    <title>Área da equipe · Casa Amora</title>
+    <link rel="stylesheet" href="./css/estilos.css">
+    <link rel="stylesheet" href="./css/equipe.css">
+  </head>
+  <body class="pagina-equipe">
+    <header class="topo-equipe">
+      <a class="marca" href="./index.html" aria-label="Casa Amora, voltar ao site">
+        <span class="marca__icone" aria-hidden="true">a</span>
+        <span class="marca__nome">casa amora<span class="marca__ponto">.</span></span>
+      </a>
+      <span class="topo-equipe__rotulo">ÁREA DA EQUIPE</span>
+    </header>
+
+    <main class="conteudo-equipe">
+      <section id="acesso-equipe" class="cartao-login" aria-labelledby="titulo-login">
+        <p class="sobretitulo">ACESSO ILUSTRATIVO</p>
+        <h1 id="titulo-login">Entre na demonstração</h1>
+        <p class="texto-login">Preencha qualquer usuário e senha para entrar como Lia, com acesso de proprietária. Não use credenciais reais.</p>
+        <form id="form-login" class="form-equipe">
+          <label for="login-usuario">Usuário</label>
+          <input id="login-usuario" name="usuario" type="text" autocomplete="username" required>
+          <label for="login-senha">Senha</label>
+          <input id="login-senha" name="senha" type="password" autocomplete="current-password" required>
+          <button class="botao botao--vinho" type="submit">Entrar</button>
+        </form>
+        <p id="mensagem-login" class="mensagem-equipe" role="status" aria-live="polite"></p>
+        <a class="link-voltar-site" href="./index.html">Voltar ao site</a>
+      </section>
+
+      <section id="painel-equipe" class="painel-equipe" hidden>
+        <header class="cabecalho-painel">
+          <div>
+            <p class="sobretitulo">CASA AMORA</p>
+            <h1>Área da equipe</h1>
+            <p id="identidade-equipe" class="identidade-equipe"></p>
+          </div>
+          <button id="sair-equipe" class="botao botao--contorno" type="button">Sair</button>
+        </header>
+
+        <p class="aviso-demonstracao" role="note">
+          Protótipo local: abra o site e o painel na mesma origem. Os dados ficam neste navegador, sem sincronização entre dispositivos. Não use dados reais.
+        </p>
+        <p id="mensagem-painel" class="mensagem-painel" role="status" aria-live="polite"></p>
+
+        <nav class="abas-painel" aria-label="Seções do painel">
+          <button class="aba-painel aba-painel--ativa" type="button" data-aba="agenda">Agenda</button>
+          <button class="aba-painel" type="button" data-aba="servicos" hidden>Serviços</button>
+          <button class="aba-painel" type="button" data-aba="espaco" hidden>Dados do espaço</button>
+          <button class="aba-painel" type="button" data-aba="permissoes" hidden>Permissões</button>
+        </nav>
+
+        <section class="conteudo-painel" data-conteudo-aba="agenda" aria-labelledby="titulo-agenda-equipe">
+          <div class="titulo-secao-painel">
+            <div>
+              <p class="sobretitulo">VISÃO DA AGENDA</p>
+              <h2 id="titulo-agenda-equipe">Agenda</h2>
+            </div>
+            <a class="link-voltar-site" href="./index.html">Ver site público</a>
+          </div>
+
+          <div class="filtros-agenda">
+            <div class="campo-equipe">
+              <label for="profissional-agenda">Profissional</label>
+              <select id="profissional-agenda"></select>
+            </div>
+            <div class="campo-equipe">
+              <label for="data-agenda">Data</label>
+              <input id="data-agenda" type="date">
+            </div>
+          </div>
+          <p id="visibilidade-agenda" class="nota-painel"></p>
+
+          <section class="cartao-painel" aria-labelledby="titulo-faixas-agenda">
+            <h3 id="titulo-faixas-agenda">Horários do dia</h3>
+            <div id="grade-agenda-equipe" class="grade-agenda-equipe"></div>
+          </section>
+
+          <section id="detalhes-agenda" class="cartao-painel" aria-labelledby="titulo-detalhes-agenda">
+            <h3 id="titulo-detalhes-agenda">Agendamentos e bloqueios</h3>
+            <div id="lista-eventos-agenda" class="lista-eventos-agenda"></div>
+          </section>
+
+          <form id="form-horarios-trabalho" class="cartao-painel formulario-equipe" hidden>
+            <h3>Horários de atendimento</h3>
+            <p class="nota-painel">Adicione intervalos separados para registrar pausas. Dias sem intervalos são folgas.</p>
+            <div class="campo-equipe">
+              <label for="dia-semana-expediente">Dia da semana</label>
+              <select id="dia-semana-expediente">
+                <option value="1">Segunda-feira</option>
+                <option value="2">Terça-feira</option>
+                <option value="3">Quarta-feira</option>
+                <option value="4">Quinta-feira</option>
+                <option value="5">Sexta-feira</option>
+                <option value="6">Sábado</option>
+                <option value="0">Domingo</option>
+              </select>
+            </div>
+            <div id="editor-horarios-trabalho" class="editor-horarios-trabalho"></div>
+            <button class="botao botao--contorno" type="submit">Salvar horários</button>
+          </form>
+
+          <div class="formularios-agenda">
+            <form id="form-agendamento-manual" class="cartao-painel formulario-equipe" hidden>
+              <h3 id="titulo-form-agendamento">Lançar agendamento</h3>
+              <p class="nota-painel">O lançamento será feito para a profissional e a data selecionadas acima.</p>
+              <div class="campo-equipe">
+                <label for="servico-manual">Serviço</label>
+                <select id="servico-manual" required></select>
+              </div>
+              <div class="campo-equipe">
+                <label for="inicio-manual">Horário de início</label>
+                <input id="inicio-manual" type="time" required>
+              </div>
+              <div class="campo-equipe">
+                <label for="fim-previsto">Horário de término</label>
+                <input id="fim-previsto" type="time" required>
+              </div>
+              <div class="campo-equipe">
+                <label for="nome-cliente-manual">Nome demonstrativo da cliente</label>
+                <input id="nome-cliente-manual" type="text" maxlength="80" autocomplete="off" required>
+              </div>
+              <div class="campo-equipe">
+                <label for="telefone-cliente-manual">Telefone demonstrativo</label>
+                <input id="telefone-cliente-manual" type="tel" inputmode="numeric" autocomplete="off" placeholder="(11) 99999-9999" required>
+              </div>
+              <div class="acoes-formulario">
+                <button id="salvar-agendamento-manual" class="botao botao--vinho" type="submit">Lançar agendamento</button>
+                <button id="cancelar-edicao-agendamento" class="botao botao--contorno" type="button" hidden>Cancelar edição</button>
+              </div>
+            </form>
+
+            <form id="form-bloqueio-manual" class="cartao-painel formulario-equipe" hidden>
+              <h3>Pausa ou folga</h3>
+              <p class="nota-painel">Feche um horário para almoço, compromisso ou descanso.</p>
+              <div class="campo-equipe">
+                <label for="inicio-bloqueio">Início</label>
+                <input id="inicio-bloqueio" type="time" required>
+              </div>
+              <div class="campo-equipe">
+                <label for="fim-bloqueio">Fim</label>
+                <input id="fim-bloqueio" type="time" required>
+              </div>
+              <div class="campo-equipe">
+                <label for="motivo-bloqueio">Observação demonstrativa (opcional)</label>
+                <input id="motivo-bloqueio" type="text" maxlength="100">
+              </div>
+              <button class="botao botao--vinho" type="submit">Fechar horário</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="conteudo-painel" data-conteudo-aba="servicos" aria-labelledby="titulo-servicos-equipe" hidden>
+          <div class="titulo-secao-painel">
+            <div>
+              <p class="sobretitulo">MENU DE ATENDIMENTOS</p>
+              <h2 id="titulo-servicos-equipe">Serviços e preços</h2>
+            </div>
+          </div>
+          <p id="aviso-edicao-servicos" class="nota-painel"></p>
+          <div class="campo-equipe seletor-servicos">
+            <label for="profissional-servicos">Profissional</label>
+            <select id="profissional-servicos"></select>
+          </div>
+          <form id="form-servicos" class="cartao-painel formulario-equipe">
+            <div id="lista-servicos-edicao" class="lista-servicos-edicao"></div>
+            <div class="acoes-formulario">
+              <button id="adicionar-servico" class="botao botao--contorno" type="button">Adicionar serviço</button>
+              <button class="botao botao--vinho" type="submit">Salvar serviços</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="conteudo-painel" data-conteudo-aba="espaco" aria-labelledby="titulo-espaco-equipe" hidden>
+          <div class="titulo-secao-painel">
+            <div>
+              <p class="sobretitulo">CONTEÚDO DO SITE</p>
+              <h2 id="titulo-espaco-equipe">Dados do espaço</h2>
+            </div>
+          </div>
+          <p class="nota-painel">As alterações ficam locais. Atualize o site público para vê-las.</p>
+          <form id="form-dados-espaco" class="cartao-painel formulario-equipe">
+            <div class="campo-equipe">
+              <label for="nome-espaco">Nome do espaço</label>
+              <input id="nome-espaco" type="text" maxlength="80" required>
+            </div>
+            <div class="campo-equipe">
+              <label for="assinatura-espaco">Assinatura</label>
+              <input id="assinatura-espaco" type="text" maxlength="120" required>
+            </div>
+            <div class="campo-equipe">
+              <label for="historia-espaco">Nossa história</label>
+              <textarea id="historia-espaco" rows="5" maxlength="1200"></textarea>
+            </div>
+            <div class="campo-equipe">
+              <label for="texto-cuidado-espaco">Texto de cuidado e higiene</label>
+              <textarea id="texto-cuidado-espaco" rows="4" maxlength="1000"></textarea>
+            </div>
+            <div class="campo-equipe">
+              <label for="endereco-espaco">Endereço</label>
+              <input id="endereco-espaco" type="text" maxlength="180">
+            </div>
+            <div class="campo-equipe">
+              <label for="cidade-espaco">Cidade</label>
+              <input id="cidade-espaco" type="text" maxlength="100">
+            </div>
+            <div class="campo-equipe">
+              <label for="horarios-espaco">Horários exibidos no site (um por linha)</label>
+              <textarea id="horarios-espaco" rows="5" maxlength="500"></textarea>
+            </div>
+            <button class="botao botao--vinho" type="submit">Salvar dados do espaço</button>
+          </form>
+        </section>
+
+        <section class="conteudo-painel" data-conteudo-aba="permissoes" aria-labelledby="titulo-permissoes" hidden>
+          <div class="titulo-secao-painel">
+            <div>
+              <p class="sobretitulo">CONTROLE DA EQUIPE</p>
+              <h2 id="titulo-permissoes">Permissões</h2>
+            </div>
+          </div>
+          <form id="form-permissoes" class="cartao-painel formulario-equipe">
+            <label class="opcao-permissao" for="permitir-edicao-servicos">
+              <input id="permitir-edicao-servicos" type="checkbox">
+              <span>Permitir que as manicures editem os próprios serviços e preços</span>
+            </label>
+            <p class="nota-painel">Cada manicure continua limitada à própria agenda. A proprietária mantém acesso às três agendas.</p>
+            <button class="botao botao--vinho" type="submit">Salvar permissão</button>
+          </form>
+          <section class="cartao-painel restaurar-demonstracao">
+            <h3>Dados demonstrativos</h3>
+            <p class="nota-painel">Restaura textos, serviços, horários, bloqueios e agendamentos iniciais deste navegador.</p>
+            <button id="restaurar-demonstracao" class="botao botao--contorno" type="button">Restaurar dados demonstrativos</button>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <footer class="rodape rodape-equipe">
+      <a href="./index.html">← Voltar ao site público</a>
+      <span>Área de demonstração · use somente dados fictícios</span>
+    </footer>
+
+    <noscript>
+      <p class="aviso-sem-script">Ative JavaScript para usar esta demonstração.</p>
+    </noscript>
+    <script src="./js/dados.js"></script>
+    <script src="./js/armazenamento.js"></script>
+    <script src="./js/agenda.js"></script>
+    <script src="./js/telefone.js"></script>
+    <script src="./js/equipe.js"></script>
+  </body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f3ed">
+    <meta name="description" content="Um espaço acolhedor para cuidar de você, no seu tempo. Conheça a Casa Amora e agende seu momento.">
+    <title>Casa Amora — Beleza que floresce no seu tempo</title>
+    <link rel="stylesheet" href="./css/estilos.css">
+  </head>
+  <body>
+    <header class="cabecalho">
+      <a class="marca" href="#inicio" aria-label="Casa Amora, início">
+        <span class="marca__icone" aria-hidden="true">a</span>
+        <span class="marca__nome">casa amora<span class="marca__ponto">.</span></span>
+      </a>
+      <nav class="navegacao" aria-label="Navegação principal">
+        <a href="#historia">Nossa história</a>
+        <a href="#espaco">O espaço</a>
+        <a href="#cuidado">Cuidado</a>
+        <a href="#profissionais">Profissionais</a>
+        <a href="#horarios-livres">Horários livres</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#contato">Visite-nos</a>
+      </nav>
+      <a class="botao botao--cabecalho" href="#agendamento">Agendar</a>
+    </header>
+
+    <main class="conteudo">
+      <section id="inicio" class="capa" aria-labelledby="titulo-principal">
+        <img id="imagem-capa" class="capa__imagem" alt="">
+        <div class="capa__sombra"></div>
+        <div class="capa__conteudo">
+          <p class="sobretitulo" id="assinatura-capa"></p>
+          <h1 id="titulo-principal">Seu tempo.<br>Seu cuidado.<br><em>Seu jeito de florescer.</em></h1>
+          <p>Um convite para desacelerar e cuidar de você, com carinho em cada detalhe.</p>
+          <a class="botao botao--claro" href="#agendamento">Agendar horário <span aria-hidden="true">↗</span></a>
+        </div>
+        <span class="capa__nota">Um momento seu, no seu tempo.</span>
+      </section>
+
+      <section id="historia" class="historia secao" aria-labelledby="titulo-historia" data-revelar>
+        <div class="historia__imagem-wrap">
+          <img id="imagem-historia" alt="" loading="lazy">
+          <span class="imagem-legenda">Nosso pequeno universo de cuidado</span>
+        </div>
+        <div class="historia__texto">
+          <p class="sobretitulo">UM POUCO SOBRE NÓS</p>
+          <h2 id="titulo-historia">Feito com calma.<br><em>Feito para você.</em></h2>
+          <p id="texto-historia"></p>
+          <a class="link-seta" href="#espaco">Conheça nosso espaço <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section id="espaco" class="secao secao--areia" aria-labelledby="titulo-espaco" data-revelar>
+        <div class="secao-cabecalho">
+          <div>
+            <p class="sobretitulo">UM RESPIRO NO SEU DIA</p>
+            <h2 id="titulo-espaco">O espaço</h2>
+          </div>
+          <p class="secao-intro">Um lugar acolhedor, pensado para você chegar e se sentir em casa.</p>
+        </div>
+        <p class="nota-ilustrativa">Imagens ilustrativas</p>
+        <div id="galeria-espaco" class="galeria galeria--espaco"></div>
+      </section>
+
+      <section id="cuidado" class="secao cuidado" aria-labelledby="titulo-cuidado" data-revelar>
+        <div class="cuidado__texto">
+          <p class="sobretitulo">CUIDADO EM CADA DETALHE</p>
+          <h2 id="titulo-cuidado">Beleza com<br><em>tranquilidade.</em></h2>
+          <p id="texto-cuidado"></p>
+          <span class="nota-ilustrativa">Imagens ilustrativas</span>
+        </div>
+        <div id="galeria-cuidado" class="galeria galeria--cuidado"></div>
+      </section>
+
+      <section id="profissionais" class="secao secao--profissionais" aria-labelledby="titulo-profissionais" data-revelar>
+        <div class="secao-cabecalho secao-cabecalho--centro">
+          <div>
+            <p class="sobretitulo">MÃOS QUE CUIDAM</p>
+            <h2 id="titulo-profissionais">Quem vai cuidar de você</h2>
+          </div>
+          <p class="secao-intro">Três jeitos de cuidar. O mesmo carinho em cada encontro.</p>
+        </div>
+        <p class="nota-ilustrativa">Perfis e imagens ilustrativos</p>
+        <div id="lista-profissionais" class="grade-profissionais"></div>
+      </section>
+
+      <section id="horarios-livres" class="secao secao--horarios-livres" aria-labelledby="titulo-horarios-livres" data-revelar>
+        <div class="secao-cabecalho">
+          <div>
+            <p class="sobretitulo">ENCONTRE SEU MOMENTO</p>
+            <h2 id="titulo-horarios-livres">Horários livres</h2>
+          </div>
+          <p class="secao-intro">Veja os próximos 14 dias e escolha um horário para começar seu agendamento.</p>
+        </div>
+        <div class="consulta-horarios">
+          <div class="consulta-horarios__filtros">
+            <div class="campo-consulta">
+              <label for="profissional-horarios">Profissional</label>
+              <select id="profissional-horarios">
+                <option value="">Escolha uma profissional</option>
+              </select>
+            </div>
+            <div class="campo-consulta">
+              <label for="servico-horarios">Serviço (opcional)</label>
+              <select id="servico-horarios" disabled>
+                <option value="">Usar serviço mais curto</option>
+              </select>
+            </div>
+          </div>
+          <p id="aviso-horarios-livres" class="consulta-horarios__aviso" role="status" aria-live="polite">
+            Escolha uma profissional para consultar os dias com horários livres.
+          </p>
+          <div id="dias-horarios-livres" class="dias-horarios-livres" aria-label="Próximos 14 dias"></div>
+          <div id="slots-horarios-livres" class="slots-horarios-livres" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="servicos" class="secao secao--servicos" aria-labelledby="titulo-servicos" data-revelar>
+        <div class="secao-cabecalho">
+          <div>
+            <p class="sobretitulo">UM CARINHO PARA VOCÊ</p>
+            <h2 id="titulo-servicos">Serviços & valores</h2>
+          </div>
+          <p class="secao-intro">Escolha seu momento. Cada profissional tem seu próprio menu.</p>
+        </div>
+        <div id="lista-servicos" class="grade-servicos"></div>
+      </section>
+
+      <section class="depoimentos secao" aria-labelledby="titulo-depoimentos" data-revelar>
+        <p class="sobretitulo">PALAVRAS CARINHOSAS</p>
+        <h2 id="titulo-depoimentos">Pequenos momentos,<br><em>grandes sorrisos.</em></h2>
+        <p class="nota-ilustrativa">Depoimentos de exemplo</p>
+        <div id="lista-depoimentos" class="grade-depoimentos"></div>
+      </section>
+
+      <section id="contato" class="contato secao" aria-labelledby="titulo-contato" data-revelar>
+        <div class="contato__texto">
+          <p class="sobretitulo">VAMOS MARCAR SEU MOMENTO?</p>
+          <h2 id="titulo-contato">A gente espera<br><em>por você.</em></h2>
+          <p id="endereco-estudio" class="contato__endereco"></p>
+          <div>
+            <h3>Horários</h3>
+            <ul id="horarios-estudio" class="lista-horarios"></ul>
+          </div>
+        </div>
+        <div class="mapa-ilustrativo" aria-label="Área reservada para o mapa do espaço">
+          <span class="mapa-ilustrativo__selo">CASA AMORA</span>
+          <span class="mapa-ilustrativo__pino" aria-hidden="true">✳</span>
+          <span id="cidade-estudio" class="mapa-ilustrativo__local"></span>
+          <span class="mapa-ilustrativo__nota">Localização demonstrativa</span>
+        </div>
+      </section>
+
+      <section id="agendamento" class="chamada-final" aria-labelledby="titulo-agendamento">
+        <p class="sobretitulo">SEU MOMENTO COMEÇA AQUI</p>
+        <h2 id="titulo-agendamento">Um tempinho para você?</h2>
+        <p>Escolha sua profissional e venha florescer com a gente.</p>
+        <div id="agendamento-app" class="fluxo-agendamento">
+          <p class="fluxo-agendamento__aviso">
+            Demonstração: use dados fictícios. Os pedidos ficam salvos somente neste navegador;
+            o contato por WhatsApp é apenas ilustrativo e não abre links externos.
+          </p>
+          <ol id="passos-agendamento" class="passos-agendamento" aria-label="Etapas do agendamento"></ol>
+          <p id="mensagem-agendamento" class="mensagem-agendamento" role="status" aria-live="polite"></p>
+          <div id="conteudo-agendamento"></div>
+          <div class="controles-agendamento">
+            <button id="voltar-agendamento" class="botao botao--contorno" type="button">Voltar</button>
+            <button id="avancar-agendamento" class="botao botao--vinho" type="button">Continuar</button>
+          </div>
+        </div>
+      </section>
+
+      <dialog id="visualizador" class="visualizador" aria-label="Visualização da imagem">
+        <button class="visualizador__fechar" type="button" aria-label="Fechar imagem">×</button>
+        <img id="imagem-ampliada" alt="">
+        <p id="credito-imagem" class="visualizador__credito"></p>
+      </dialog>
+    </main>
+
+    <footer class="rodape">
+      <a class="marca marca--rodape" href="#inicio"><span class="marca__nome">casa amora<span class="marca__ponto">.</span></span></a>
+      <span>Conteúdo e perfis demonstrativos · Dados locais deste dispositivo</span>
+      <a class="rodape__equipe" href="./equipe.html">Área da equipe</a>
+      <a href="#inicio">Voltar ao topo ↑</a>
+    </footer>
+
+    <script src="./js/dados.js"></script>
+    <script src="./js/armazenamento.js"></script>
+    <script src="./js/agenda.js"></script>
+    <script src="./js/telefone.js"></script>
+    <script src="./js/agendamento.js"></script>
+    <script src="./js/horarios-livres.js"></script>
+    <script src="./js/app.js"></script>
+  </body>
+</html>
