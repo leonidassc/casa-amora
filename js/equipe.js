@@ -172,12 +172,15 @@ function configurarVisibilidadeAbas() {
     const nomeAba = aba.dataset.aba;
     aba.hidden = nomeAba !== "agenda" &&
       (nomeAba === "servicos" ? !servicosVisiveis : !proprietariaAtual());
+    aba.classList.remove("aba-painel--ultima-impar");
+  }
+  const abasVisiveis = [...abas].filter((aba) => !aba.hidden);
+  if (abasVisiveis.length % 2 === 1) {
+    abasVisiveis[abasVisiveis.length - 1].classList.add("aba-painel--ultima-impar");
   }
 
-  const conteudoAtual = document.querySelector(
-    `[data-conteudo-aba="${abaAtual}"]`
-  );
-  if (conteudoAtual?.hidden) trocarAba("agenda");
+  const abaAtualBotao = document.querySelector(`[data-aba="${abaAtual}"]`);
+  if (abaAtualBotao?.hidden) trocarAba("agenda");
 }
 
 function trocarAba(nome) {

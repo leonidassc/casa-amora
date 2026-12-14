@@ -539,3 +539,84 @@
     align-items: end;
   }
 }
+
+@media (max-width: 600px) {
+  .conteudo-equipe {
+    width: calc(100% - 24px);
+    margin-top: 20px;
+  }
+
+  .painel-equipe {
+    min-width: 0;
+    padding: 14px;
+  }
+
+  .cabecalho-painel,
+  .titulo-secao-painel {
+    flex-wrap: wrap;
+  }
+
+  .abas-painel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .aba-painel {
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px;
+    white-space: normal;
+  }
+
+  .aba-painel--ativa {
+    border: 2px solid var(--vinho-escuro);
+    color: #fff;
+    background: var(--vinho-escuro);
+    font-weight: 700;
+  }
+
+  .aba-painel--ultima-impar {
+    grid-column: 1 / -1;
+  }
+
+  .pagina-equipe .painel-equipe .cartao-painel button,
+  .pagina-equipe .painel-equipe .cabecalho-painel button {
+    min-height: 44px;
+  }
+
+  .filtros-agenda,
+  .formularios-agenda,
+  .grade-agenda-equipe,
+  .campos-expediente,
+  .lista-servicos-edicao,
+  .servico-editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .campo-equipe,
+  .campo-expediente,
+  .servico-editor > *,
+  .evento-agenda,
+  .cartao-painel {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .campo-equipe input,
+  .campo-equipe select,
+  .campo-equipe textarea,
+  .campo-expediente input,
+  .servico-editor input {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .acoes-formulario {
+    flex-direction: column;
+  }
+
+  .acoes-formulario .botao {
+    width: 100%;
+  }
+}
