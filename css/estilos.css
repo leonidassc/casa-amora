@@ -687,6 +687,19 @@ h2 {
   padding: 19px 18px 20px;
 }
 
+.cartao-profissional .contato-ilustrativo {
+  margin-top: 15px;
+  padding-top: 12px;
+}
+
+.cartao-profissional .contato-ilustrativo__botoes {
+  grid-template-columns: 1fr;
+}
+
+.cartao-profissional .contato-ilustrativo__botao {
+  width: 100%;
+}
+
 .cartao-profissional h3 {
   margin: 0 0 4px;
   font-family: var(--serif);

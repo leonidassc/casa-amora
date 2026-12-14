@@ -261,6 +261,10 @@
   gap: 7px;
 }
 
+.grade-agenda-equipe > .vazio-equipe {
+  grid-column: 1 / -1;
+}
+
 .celula-horario-equipe {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -395,7 +399,7 @@
 
 .dia-expediente {
   display: grid;
-  gap: 9px;
+  gap: 12px;
   padding: 12px;
   border: 1px solid var(--linha);
 }
@@ -412,8 +416,45 @@
   font-size: 0.75rem;
 }
 
-.dia-expediente__topo button,
-.intervalo-expediente__remover,
+.expediente-ativo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--texto);
+  font-size: 0.72rem;
+}
+
+.editor-horarios-trabalho .expediente-ativo__controle {
+  width: 16px;
+  min-height: 16px;
+  padding: 0;
+  border: 0;
+  accent-color: var(--vinho);
+}
+
+.campos-expediente {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.campo-expediente {
+  display: grid;
+  gap: 5px;
+  color: var(--suave);
+  font-size: 0.66rem;
+}
+
+.campo-expediente input {
+  min-height: 40px;
+  padding: 7px;
+  font-size: 0.72rem;
+}
+
+.campo-expediente input:disabled {
+  background: #f5f1ec;
+}
+
 .remover-servico {
   padding: 5px 8px;
   border: 1px solid var(--linha);
@@ -421,31 +462,6 @@
   background: #fffdfa;
   cursor: pointer;
   font-size: 0.65rem;
-}
-
-.intervalos-expediente {
-  display: grid;
-  gap: 7px;
-}
-
-.intervalo-expediente {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 7px;
-}
-
-.intervalo-expediente label {
-  display: grid;
-  gap: 4px;
-  color: var(--suave);
-  font-size: 0.62rem;
-}
-
-.intervalo-expediente input {
-  min-height: 38px;
-  padding: 7px;
-  font-size: 0.7rem;
 }
 
 .seletor-servicos {

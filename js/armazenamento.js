@@ -16,7 +16,7 @@ function normalizarDados(dadosSalvos) {
     throw new Error("A lista de agendamentos salva não é válida.");
   }
   if (dadosSalvos.bloqueios !== undefined && !Array.isArray(dadosSalvos.bloqueios)) {
-    throw new Error("A lista de bloqueios salva não é válida.");
+    throw new Error("A lista de pausas ou folgas salva não é válida.");
   }
   if (
     dadosSalvos.site !== undefined &&

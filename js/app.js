@@ -106,7 +106,10 @@ function renderizarProfissional(profissional) {
   horarios.href = "#horarios-livres";
   horarios.dataset.consultarProfissional = profissional.id;
   acoes.append(agendar, horarios);
-  corpo.append(acoes);
+  corpo.append(
+    acoes,
+    window.contatoDemonstrativo.criar([profissional], profissional.id)
+  );
   cartao.append(foto, corpo);
   return cartao;
 }
@@ -213,9 +216,6 @@ function inicializarPagina() {
   const profissionais = dadosDaPagina.profissionais;
   const listaProfissionais = document.querySelector("#lista-profissionais");
   listaProfissionais.replaceChildren(...profissionais.map(renderizarProfissional));
-  document.querySelector("#contato-profissionais").replaceChildren(
-    window.contatoDemonstrativo.criar(dadosIniciais.profissionais)
-  );
   renderizarServicos(profissionais);
   renderizarDepoimentos(site.depoimentos);
   renderizarContato(site.localizacao);

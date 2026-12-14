@@ -76,19 +76,24 @@
           </div>
           <p id="visibilidade-agenda" class="nota-painel"></p>
 
-          <section class="cartao-painel" aria-labelledby="titulo-faixas-agenda">
+          <section class="cartao-painel cartao-horarios-dia" aria-labelledby="titulo-faixas-agenda">
             <h3 id="titulo-faixas-agenda">Horários do dia</h3>
             <div id="grade-agenda-equipe" class="grade-agenda-equipe"></div>
           </section>
 
-          <section id="detalhes-agenda" class="cartao-painel" aria-labelledby="titulo-detalhes-agenda">
-            <h3 id="titulo-detalhes-agenda">Agendamentos e bloqueios</h3>
-            <div id="lista-eventos-agenda" class="lista-eventos-agenda"></div>
+          <section id="card-agendamentos" class="cartao-painel" aria-labelledby="titulo-agendamentos">
+            <h3 id="titulo-agendamentos">Agendamentos</h3>
+            <div id="lista-agendamentos-agenda" class="lista-eventos-agenda"></div>
+          </section>
+
+          <section id="card-pausas" class="cartao-painel" aria-labelledby="titulo-pausas">
+            <h3 id="titulo-pausas">Pausa ou folga</h3>
+            <div id="lista-pausas-agenda" class="lista-eventos-agenda"></div>
           </section>
 
           <form id="form-horarios-trabalho" class="cartao-painel formulario-equipe" hidden>
             <h3>Horários de atendimento</h3>
-            <p class="nota-painel">Adicione intervalos separados para registrar pausas. Dias sem intervalos são folgas.</p>
+            <p class="nota-painel">Esses horários definem as vagas que aparecem para as clientes.</p>
             <div class="campo-equipe">
               <label for="dia-semana-expediente">Dia da semana</label>
               <select id="dia-semana-expediente">
@@ -147,7 +152,7 @@
                 <input id="fim-bloqueio" type="time" required>
               </div>
               <div class="campo-equipe">
-                <label for="motivo-bloqueio">Observação demonstrativa (opcional)</label>
+                <label for="motivo-bloqueio">Observação da pausa ou folga (opcional)</label>
                 <input id="motivo-bloqueio" type="text" maxlength="100">
               </div>
               <button class="botao botao--vinho" type="submit">Fechar horário</button>
@@ -234,7 +239,7 @@
           </form>
           <section class="cartao-painel restaurar-demonstracao">
             <h3>Dados demonstrativos</h3>
-            <p class="nota-painel">Restaura textos, serviços, horários, bloqueios e agendamentos iniciais deste navegador.</p>
+            <p class="nota-painel">Restaura textos, serviços, horários, pausas, folgas e agendamentos iniciais deste navegador.</p>
             <button id="restaurar-demonstracao" class="botao botao--contorno" type="button">Restaurar dados demonstrativos</button>
           </section>
         </section>

@@ -23,7 +23,8 @@ const mensagemPainel = document.querySelector("#mensagem-painel");
 const seletorAgenda = document.querySelector("#profissional-agenda");
 const dataAgenda = document.querySelector("#data-agenda");
 const gradeAgenda = document.querySelector("#grade-agenda-equipe");
-const listaEventos = document.querySelector("#lista-eventos-agenda");
+const listaAgendamentos = document.querySelector("#lista-agendamentos-agenda");
+const listaPausas = document.querySelector("#lista-pausas-agenda");
 const formularioAgendamento = document.querySelector("#form-agendamento-manual");
 const formularioBloqueio = document.querySelector("#form-bloqueio-manual");
 const formularioHorarios = document.querySelector("#form-horarios-trabalho");
@@ -307,14 +308,17 @@ function renderizarGradeAgenda(profissional, data) {
       criarElemento(
         "p",
         "vazio-equipe",
-        "Sem expediente ou sem horários futuros nesta data."
+        intervalos.length
+          ? "Não há horários futuros neste dia."
+          : "Você não atende neste dia."
       )
     );
   }
 }
 
 function renderizarEventosPrivados(profissional, data, podeVerDados) {
-  listaEventos.replaceChildren();
+  listaAgendamentos.replaceChildren();
+  listaPausas.replaceChildren();
   const agendamentos = dadosPainel.agendamentos
     .filter((item) =>
       item.profissionalId === profissional.id &&
@@ -323,28 +327,27 @@ function renderizarEventosPrivados(profissional, data, podeVerDados) {
       item.status !== "cancelled"
     )
     .sort((a, b) => a.inicio.localeCompare(b.inicio));
-  const bloqueios = dadosPainel.bloqueios
+  const pausas = dadosPainel.bloqueios
     .filter((item) => item.profissionalId === profissional.id && item.data === data)
     .sort((a, b) => a.inicio.localeCompare(b.inicio));
 
   if (!podeVerDados) {
-    document.querySelector("#detalhes-agenda").hidden = true;
-    listaEventos.replaceChildren(
-      criarElemento(
-        "p",
-        "vazio-equipe",
-        "Nas outras agendas, os detalhes ficam ocultos. Você vê somente horários livres ou ocupados."
-      )
-    );
+    document.querySelector("#card-agendamentos").hidden = true;
+    document.querySelector("#card-pausas").hidden = true;
     return;
   }
 
-  document.querySelector("#detalhes-agenda").hidden = false;
-  if (!agendamentos.length && !bloqueios.length) {
-    listaEventos.append(
-      criarElemento("p", "vazio-equipe", "Não há agendamentos nem bloqueios nesta data.")
+  document.querySelector("#card-agendamentos").hidden = false;
+  document.querySelector("#card-pausas").hidden = false;
+  if (!agendamentos.length) {
+    listaAgendamentos.append(
+      criarElemento("p", "vazio-equipe", "Nenhum agendamento nesta data.")
     );
-    return;
+  }
+  if (!pausas.length) {
+    listaPausas.append(
+      criarElemento("p", "vazio-equipe", "Nenhuma pausa ou folga nesta data.")
+    );
   }
 
   for (const agendamento of agendamentos) {
@@ -375,28 +378,28 @@ function renderizarEventosPrivados(profissional, data, podeVerDados) {
     cancelar.addEventListener("click", () => cancelarAgendamento(agendamento.id));
     acoes.append(remarcar, cancelar);
     item.append(acoes);
-    listaEventos.append(item);
+    listaAgendamentos.append(item);
   }
 
-  for (const bloqueio of bloqueios) {
+  for (const pausa of pausas) {
     const item = criarElemento("article", "evento-agenda");
     item.append(
       criarElemento(
         "div",
         "evento-agenda__cabecalho",
-        `Pausa ou folga · ${bloqueio.inicio}–${bloqueio.fim}`
+        `Pausa ou folga · ${pausa.inicio}–${pausa.fim}`
       )
     );
-    if (bloqueio.motivo) {
-      item.append(criarElemento("p", "", bloqueio.motivo));
+    if (pausa.motivo) {
+      item.append(criarElemento("p", "", pausa.motivo));
     }
     if (podeEditarAgenda(profissional.id)) {
-      const liberar = criarElemento("button", "botao botao--contorno", "Liberar horário");
-      liberar.type = "button";
-      liberar.addEventListener("click", () => liberarBloqueio(bloqueio.id));
-      item.append(liberar);
+      const remover = criarElemento("button", "botao botao--contorno", "Remover");
+      remover.type = "button";
+      remover.addEventListener("click", () => liberarBloqueio(pausa.id));
+      item.append(remover);
     }
-    listaEventos.append(item);
+    listaPausas.append(item);
   }
 }
 
@@ -463,33 +466,29 @@ function renderizarAgenda() {
   }
 }
 
-function adicionarIntervaloExpediente(destino, inicio = "", fim = "") {
-  const linha = criarElemento("div", "intervalo-expediente");
-  const campoInicio = criarElemento("label", "", "Início");
-  const inputInicio = document.createElement("input");
-  inputInicio.type = "time";
-  inputInicio.value = inicio;
-  campoInicio.append(inputInicio);
-
-  const campoFim = criarElemento("label", "", "Fim");
-  const inputFim = document.createElement("input");
-  inputFim.type = "time";
-  inputFim.value = fim;
-  campoFim.append(inputFim);
-
-  const remover = criarElemento("button", "intervalo-expediente__remover", "Remover");
-  remover.type = "button";
-  remover.addEventListener("click", () => linha.remove());
-  linha.append(campoInicio, campoFim, remover);
-  destino.append(linha);
-}
-
 function renderizarEditorHorarios(profissional) {
   if (!rascunhosHorario.has(profissional.id)) {
-    rascunhosHorario.set(
-      profissional.id,
-      JSON.parse(JSON.stringify(profissional.horarios || {}))
-    );
+    const rascunho = {};
+    for (const [dia] of DIAS_SEMANA) {
+      const intervalos = JSON.parse(
+        JSON.stringify(profissional.horarios?.[dia] || [])
+      );
+      const primeiro = intervalos[0];
+      const segundo = intervalos[1];
+      rascunho[dia] = {
+        original: intervalos,
+        camposOriginais: {
+          atende: intervalos.length > 0,
+          inicio: primeiro?.inicio || "",
+          fim: intervalos[intervalos.length - 1]?.fim || "",
+          almocoInicio: intervalos.length > 1 ? primeiro.fim : "",
+          almocoFim: intervalos.length > 1 ? segundo.inicio : ""
+        },
+        campos: null
+      };
+      rascunho[dia].campos = { ...rascunho[dia].camposOriginais };
+    }
+    rascunhosHorario.set(profissional.id, rascunho);
   }
   profissionalEditorHorarioId = profissional.id;
   const dia = seletorDiaExpediente.value;
@@ -497,34 +496,61 @@ function renderizarEditorHorarios(profissional) {
   const grupo = criarElemento("div", "dia-expediente");
   grupo.dataset.dia = dia;
   const topo = criarElemento("div", "dia-expediente__topo");
-  topo.append(criarElemento("strong", "", nome));
-  const adicionar = criarElemento("button", "", "Adicionar intervalo");
-  adicionar.type = "button";
-  const intervalos = criarElemento("div", "intervalos-expediente");
-  adicionar.addEventListener("click", () => {
-    adicionarIntervaloExpediente(intervalos);
-  });
-  topo.append(adicionar);
-  grupo.append(topo, intervalos);
+  const diaRascunho = rascunhosHorario.get(profissional.id)[dia];
+  const campos = diaRascunho.campos;
+  const atendeLabel = criarElemento("label", "expediente-ativo");
+  const atende = document.createElement("input");
+  atende.type = "checkbox";
+  atende.className = "expediente-ativo__controle";
+  atende.checked = campos.atende;
+  atendeLabel.append(atende, criarElemento("span", "", "Atendo neste dia"));
+  topo.append(criarElemento("strong", "", nome), atendeLabel);
 
-  const horarios = rascunhosHorario.get(profissional.id);
-  for (const intervalo of horarios[dia] || []) {
-    adicionarIntervaloExpediente(intervalos, intervalo.inicio, intervalo.fim);
+  const camposHorario = criarElemento("div", "campos-expediente");
+  for (const [campo, rotulo, valor] of [
+    ["inicio", "Começo", campos.inicio],
+    ["fim", "Término", campos.fim],
+    ["almocoInicio", "Almoço · início (opcional)", campos.almocoInicio],
+    ["almocoFim", "Almoço · fim (opcional)", campos.almocoFim]
+  ]) {
+    const label = criarElemento("label", "campo-expediente", rotulo);
+    const input = document.createElement("input");
+    input.type = "time";
+    input.dataset.campo = campo;
+    input.value = valor;
+    label.append(input);
+    camposHorario.append(label);
   }
+  const atualizarCamposHabilitados = () => {
+    camposHorario.querySelectorAll("input").forEach((input) => {
+      input.disabled = !atende.checked;
+    });
+  };
+  atende.addEventListener("change", atualizarCamposHabilitados);
+  atualizarCamposHabilitados();
+  grupo.append(topo);
+  if (diaRascunho.original.length > 2) {
+    grupo.append(
+      criarElemento("p", "nota-painel", "As pausas adicionais já salvas serão mantidas.")
+    );
+  }
+  grupo.append(camposHorario);
   editorHorarios.replaceChildren(grupo);
 }
 
 function capturarHorarioVisivel() {
   const grupo = editorHorarios.querySelector(".dia-expediente");
-  const horarios = rascunhosHorario.get(profissionalEditorHorarioId);
-  if (!grupo || !horarios) return;
+  const rascunho = rascunhosHorario.get(profissionalEditorHorarioId);
+  if (!grupo || !rascunho) return;
 
-  horarios[grupo.dataset.dia] = [...grupo.querySelectorAll(".intervalo-expediente")]
-    .map((linha) => {
-      const [inicioInput, fimInput] = linha.querySelectorAll("input");
-      return { inicio: inicioInput.value, fim: fimInput.value };
-    })
-    .filter((intervalo) => intervalo.inicio || intervalo.fim);
+  const dia = rascunho[grupo.dataset.dia];
+  dia.campos = {
+    atende: grupo.querySelector(".expediente-ativo__controle").checked,
+    inicio: grupo.querySelector('[data-campo="inicio"]').value,
+    fim: grupo.querySelector('[data-campo="fim"]').value,
+    almocoInicio: grupo.querySelector('[data-campo="almocoInicio"]').value,
+    almocoFim: grupo.querySelector('[data-campo="almocoFim"]').value
+  };
 }
 
 function obterHorariosEditados(profissional) {
@@ -532,27 +558,73 @@ function obterHorariosEditados(profissional) {
   const rascunho = rascunhosHorario.get(profissional.id) || {};
   const horarios = { ...(profissional.horarios || {}) };
   for (const [dia] of DIAS_SEMANA) {
+    const diaRascunho = rascunho[dia];
+    if (!diaRascunho) continue;
+    const { campos, camposOriginais, original } = diaRascunho;
+    if (JSON.stringify(campos) === JSON.stringify(camposOriginais)) {
+      horarios[dia] = JSON.parse(JSON.stringify(original));
+      continue;
+    }
+    if (!campos.atende) {
+      horarios[dia] = [];
+      continue;
+    }
+
+    const inicio = minutos(campos.inicio);
+    const fim = minutos(campos.fim);
+    const nomeDia = DIAS_SEMANA.find(([chave]) => chave === dia)[1];
+    if (inicio === null || fim === null || fim <= inicio) {
+      throw new Error(`O término de ${nomeDia} precisa ser depois do começo.`);
+    }
+
+    const temAlmoco = campos.almocoInicio || campos.almocoFim;
+    const pausas = original.slice(1, -1).map((intervalo, indice) => ({
+      inicio: minutos(intervalo.fim),
+      fim: minutos(original[indice + 2].inicio)
+    }));
+    if (temAlmoco) {
+      const almocoInicio = minutos(campos.almocoInicio);
+      const almocoFim = minutos(campos.almocoFim);
+      if (
+        almocoInicio === null ||
+        almocoFim === null ||
+        almocoFim <= almocoInicio ||
+        almocoInicio < inicio ||
+        almocoFim > fim
+      ) {
+        throw new Error(`O almoço de ${nomeDia} precisa ficar dentro do expediente.`);
+      }
+      pausas.push({ inicio: almocoInicio, fim: almocoFim });
+    }
+
+    pausas.sort((a, b) => a.inicio - b.inicio);
+    let inicioIntervalo = inicio;
     const intervalos = [];
-    for (const item of rascunho[dia] || []) {
-      const { inicio, fim } = item;
-      if (!inicio && !fim) continue;
-
-      const inicioMinutos = minutos(inicio);
-      const fimMinutos = minutos(fim);
-      if (inicioMinutos === null || fimMinutos === null || fimMinutos <= inicioMinutos) {
-        throw new Error(`Confira os intervalos de ${DIAS_SEMANA.find(([chave]) => chave === dia)[1]}.`);
+    for (const pausa of pausas) {
+      if (
+        pausa.inicio === null ||
+        pausa.fim === null ||
+        pausa.fim <= pausa.inicio ||
+        pausa.inicio < inicioIntervalo ||
+        pausa.fim > fim
+      ) {
+        throw new Error(`As pausas já salvas de ${nomeDia} precisam ficar dentro do expediente.`);
       }
-      intervalos.push({ inicio, fim, inicioMinutos, fimMinutos });
-    }
-
-    intervalos.sort((a, b) => a.inicioMinutos - b.inicioMinutos);
-    for (let indice = 1; indice < intervalos.length; indice += 1) {
-      if (intervalos[indice].inicioMinutos < intervalos[indice - 1].fimMinutos) {
-        const nomeDia = DIAS_SEMANA.find(([chave]) => chave === dia)[1];
-        throw new Error(`Os intervalos de ${nomeDia} não podem se sobrepor.`);
+      if (pausa.inicio > inicioIntervalo) {
+        intervalos.push({
+          inicio: horarioDeMinutos(inicioIntervalo),
+          fim: horarioDeMinutos(pausa.inicio)
+        });
       }
+      inicioIntervalo = pausa.fim;
     }
-    horarios[dia] = intervalos.map(({ inicio, fim }) => ({ inicio, fim }));
+    if (inicioIntervalo < fim) {
+      intervalos.push({
+        inicio: horarioDeMinutos(inicioIntervalo),
+        fim: horarioDeMinutos(fim)
+      });
+    }
+    horarios[dia] = intervalos;
   }
   return horarios;
 }
@@ -646,7 +718,7 @@ function validarHorarioAgendamento({
     excetoAgendamentoId
   });
   if (!disponiveis.includes(inicio) || conflito) {
-    throw new Error("Esse horário não está disponível ou conflita com outro atendimento/bloqueio.");
+    throw new Error("Esse horário não está disponível ou conflita com outro atendimento ou pausa.");
   }
   return fim;
 }
@@ -721,13 +793,13 @@ function liberarBloqueio(id) {
     const dados = carregarDados();
     const bloqueio = dados.bloqueios.find((item) => item.id === id);
     if (!bloqueio || !podeEditarAgenda(bloqueio.profissionalId)) {
-      throw new Error("Você não pode liberar este bloqueio.");
+      throw new Error("Você não pode remover esta pausa ou folga.");
     }
     dados.bloqueios = dados.bloqueios.filter((item) => item.id !== id);
-    salvarDadosPainel(dados, "Bloqueio removido.");
+    salvarDadosPainel(dados, "Pausa ou folga removida.");
   } catch (erro) {
-    console.error("Não foi possível remover o bloqueio.", erro);
-    mostrarMensagem(mensagemPainel, erro.message || "Não foi possível remover o bloqueio.");
+    console.error("Não foi possível remover a pausa ou folga.", erro);
+    mostrarMensagem(mensagemPainel, erro.message || "Não foi possível remover a pausa ou folga.");
   }
 }
 
@@ -859,7 +931,7 @@ function salvarBloqueioManual(evento) {
       (item) => item.id === profissionalId
     );
     if (!profissional || !podeEditarAgenda(profissionalId)) {
-      throw new Error("Você não pode bloquear horários nesta agenda.");
+      throw new Error("Você não pode fechar horários nesta agenda.");
     }
 
     const inicio = document.querySelector("#inicio-bloqueio").value;
@@ -869,10 +941,10 @@ function salvarBloqueioManual(evento) {
       data < window.agenda.dataHojeLocal() ||
       window.agenda.horarioEstaNoPassado(data, inicio)
     ) {
-      throw new Error("Não é possível bloquear uma data ou horário passado.");
+      throw new Error("Não é possível fechar um horário em uma data ou horário passado.");
     }
     if (!intervaloDentroDoExpediente(profissional, data, inicio, fim)) {
-      throw new Error("O bloqueio deve caber dentro de um intervalo de atendimento.");
+      throw new Error("A pausa ou folga deve caber dentro de um intervalo de atendimento.");
     }
     if (window.agenda.verificarConflito({
       profissionalId,
@@ -882,7 +954,7 @@ function salvarBloqueioManual(evento) {
       agendamentos: dados.agendamentos,
       bloqueios: dados.bloqueios
     })) {
-      throw new Error("O bloqueio conflita com outro agendamento ou bloqueio.");
+      throw new Error("A pausa ou folga conflita com outro agendamento ou pausa.");
     }
 
     dados.bloqueios.push({
@@ -896,7 +968,7 @@ function salvarBloqueioManual(evento) {
     document.querySelector("#form-bloqueio-manual").reset();
     salvarDadosPainel(dados, "Pausa ou folga salva.");
   } catch (erro) {
-    console.error("Não foi possível salvar o bloqueio.", erro);
+    console.error("Não foi possível salvar a pausa ou folga.", erro);
     mostrarResultadoPainel(erro.message || "Não foi possível fechar esse horário.");
   }
 }
@@ -917,10 +989,7 @@ function salvarHorariosTrabalho(evento) {
       throw new Error("A alteração tiraria um atendimento futuro do expediente. Reagende-o antes.");
     }
     profissional.horarios = horarios;
-    rascunhosHorario.set(
-      profissional.id,
-      JSON.parse(JSON.stringify(horarios))
-    );
+    rascunhosHorario.delete(profissional.id);
     salvarDadosPainel(dados, "Horários de atendimento atualizados.");
   } catch (erro) {
     console.error("Não foi possível salvar os horários de atendimento.", erro);
@@ -1117,7 +1186,7 @@ function restaurarDemonstracao() {
     mostrarMensagem(mensagemPainel, "Somente a proprietária pode restaurar os dados.");
     return;
   }
-  if (!window.confirm("Restaurar os dados demonstrativos? Agendamentos, bloqueios e alterações serão apagados.")) {
+  if (!window.confirm("Restaurar os dados demonstrativos? Agendamentos, pausas, folgas e alterações serão apagados.")) {
     return;
   }
   try {
