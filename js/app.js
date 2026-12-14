@@ -213,6 +213,9 @@ function inicializarPagina() {
   const profissionais = dadosDaPagina.profissionais;
   const listaProfissionais = document.querySelector("#lista-profissionais");
   listaProfissionais.replaceChildren(...profissionais.map(renderizarProfissional));
+  document.querySelector("#contato-profissionais").replaceChildren(
+    window.contatoDemonstrativo.criar(dadosIniciais.profissionais)
+  );
   renderizarServicos(profissionais);
   renderizarDepoimentos(site.depoimentos);
   renderizarContato(site.localizacao);

@@ -3,6 +3,7 @@ const servicoSelect = document.querySelector("#servico-horarios");
 const avisoHorarios = document.querySelector("#aviso-horarios-livres");
 const diasHorarios = document.querySelector("#dias-horarios-livres");
 const slotsHorarios = document.querySelector("#slots-horarios-livres");
+const contatoHorarios = document.querySelector("#contato-horarios-livres");
 let diaSelecionado = "";
 
 function criarElementoConsulta(tag, classe, texto) {
@@ -76,6 +77,12 @@ function atualizarServicos(profissional) {
 function renderizarConsulta() {
   diasHorarios.replaceChildren();
   slotsHorarios.replaceChildren();
+  contatoHorarios.replaceChildren(
+    window.contatoDemonstrativo.criar(
+      window.dadosIniciais.profissionais,
+      profissionalSelect.value
+    )
+  );
 
   const profissionalId = profissionalSelect.value;
   if (!profissionalId) {

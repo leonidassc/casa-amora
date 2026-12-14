@@ -26,6 +26,7 @@ const conteudoEtapa = document.querySelector("#conteudo-agendamento");
 const mensagemEtapa = document.querySelector("#mensagem-agendamento");
 const botaoVoltar = document.querySelector("#voltar-agendamento");
 const botaoAvancar = document.querySelector("#avancar-agendamento");
+const contatoEtapa = document.querySelector("#contato-etapa-agendamento");
 
 function carregarDadosParaAgendamento() {
   try {
@@ -430,6 +431,12 @@ function renderizar(aviso = "") {
   if (estado.etapa === 5) renderizarResumo();
   if (estado.etapa === 6) renderizarConfirmacao();
 
+  contatoEtapa.replaceChildren(
+    window.contatoDemonstrativo.criar(
+      window.dadosIniciais.profissionais,
+      profissional?.id || ""
+    )
+  );
   botaoVoltar.hidden = estado.etapa === 0 || estado.etapa === 6;
   botaoAvancar.hidden = ![2, 4, 5].includes(estado.etapa);
   botaoAvancar.textContent =

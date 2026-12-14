@@ -481,6 +481,57 @@ h2 {
   background: var(--branco);
 }
 
+.contato-ilustrativo {
+  margin-top: 21px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linha);
+}
+
+.contato-ilustrativo__titulo {
+  margin: 0 0 10px;
+  color: var(--suave);
+  font-size: 0.76rem;
+}
+
+.contato-ilustrativo__botoes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.contato-ilustrativo__botao {
+  min-height: 39px;
+  padding: 8px 12px;
+  border: 1px solid var(--vinho);
+  color: #fff;
+  background: var(--vinho);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.72rem;
+}
+
+.contato-ilustrativo__botao:hover {
+  background: var(--vinho-escuro);
+}
+
+.contato-ilustrativo__botao--prioritario,
+.contato-ilustrativo__botao--prioritario:hover {
+  outline: 2px solid #d8b8a8;
+  outline-offset: 2px;
+  font-weight: 700;
+}
+
+.contato-ilustrativo__aviso {
+  margin: 9px 0 0;
+  color: var(--suave);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.contato-ilustrativo__aviso:empty {
+  display: none;
+}
+
 .consulta-horarios__filtros {
   display: grid;
   gap: 15px;
@@ -1426,11 +1477,17 @@ h2 {
   }
 
   .capa {
-    min-height: min(760px, 78vh);
+    min-height: min(660px, 78vh);
   }
 
   .capa__conteudo {
-    padding: 94px 8vw 100px;
+    width: min(100%, 1080px);
+    padding: 65px 7vw 70px;
+  }
+
+  .capa h1 {
+    margin-bottom: 14px;
+    font-size: clamp(3.2rem, 6vw, 5rem);
   }
 
   .secao {
@@ -1571,6 +1628,10 @@ h2 {
 
   .consulta-horarios__filtros {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contato-ilustrativo__botoes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .dias-horarios-livres {
