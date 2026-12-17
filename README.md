@@ -7,13 +7,13 @@ Protótipo front-end de um site para um espaço de manicure com três profission
 ## Prévia
 
 <p align="center">
-  <img src="assets/screenshots/casa-amora-home.png"
+  <img src="assets/casa-amora-home.png"
        alt="Página inicial do Casa Amora"
        width="850">
 </p>
 
 <p align="center">
-  <img src="assets/screenshots/casa-amora-agendamento.png"
+  <img src="assets/casa-amora-agendamento.png"
        alt="Fluxo de agendamento do Casa Amora"
        width="850">
 </p>
