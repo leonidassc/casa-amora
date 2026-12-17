@@ -6,7 +6,7 @@ Protótipo front-end de um site para um espaço de manicure com três profission
 
 ## Prévia
 
-<p align="center">
+<p >
   <img src="assets/casa-amora-home.png"
        alt="Página inicial do Casa Amora"
        width="350">
